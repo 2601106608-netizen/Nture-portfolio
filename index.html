@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BukSU Duo Portfolio | Totoro Forest &amp; Tech Partners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Mochiy+Pop+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= TOTORO FOREST AMBIENT & LOGIN (OWNER / GUEST) ================= -->
+  <div class="sakura-layer" id="sakuraLayer"></div>
+
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <img src="torororroror.jpg" alt="Totoro Forest Spirit" class="totoro-login-art" />
+      <div class="login-chibi">(｡•̀ᴗ-)✧ ♪</div>
+      <h2 class="login-title">Totoro Forest Gate</h2>
+      <p class="login-sub">Choose Owner passkey or enter as a Guest</p>
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="owner" type="button">👑 Owner</button>
+        <button class="login-tab" data-tab="guest" type="button">🍃 Member</button>
+      </div>
+      <form id="ownerForm" class="login-form">
+        <input id="ownerUser" class="anime-input" type="text" placeholder="Username" autocomplete="username" required />
+        <input id="ownerPass" class="anime-input" type="password" placeholder="Password" autocomplete="current-password" required />
+        <p class="login-error" id="loginError"></p>
+        <button type="submit" class="anime-btn">Enter Owner Mode ✦</button>
+      </form>
+      <div id="guestPanel" class="login-form" hidden>
+        <p class="login-note">Guests can explore the Totoro gallery &amp; listen to music, while Owners can add or delete items.</p>
+        <button type="button" class="anime-btn alt" id="guestBtn">Enter as Guest 🍃</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-badge" id="roleBadge">
+    <span id="roleText">Guest</span>
+    <button type="button" id="logoutBtn">Log out</button>
+  </div>
+
+  <!-- ================= FLOATING MORPHING NAVBAR + DUO MASCOT ================= -->
+  <div class="navbar-wrap">
+    <nav class="navbar" id="navbar">
+      <div class="nav-pill" id="navPill"></div>
+      <div class="nav-mascot" id="navMascot">
+        <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 6C12.37 6 7 11.37 7 18V33.5C7 34.6 8.2 35.3 9.1 34.6L12.5 32C13.2 31.5 14.1 31.6 14.7 32.2L17.6 35C18.7 36 20.3 36 21.4 35L24.3 32.2C24.9 31.6 25.8 31.5 26.5 32L29.9 34.6C30.8 35.3 32 34.6 32 33.5V18C32 11.37 26.63 6 19 6Z" fill="#FFFFFF"/>
+          <circle cx="15" cy="18" r="2" fill="#0F172A"/>
+          <circle cx="23" cy="18" r="2" fill="#0F172A"/>
+          <path d="M17 22Q19 23.8 21 22" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
+
+          <path d="M45 8C38.92 8 34 12.92 34 19V33.5C34 34.6 35.2 35.3 36.1 34.6L39 32.3C39.6 31.8 40.5 31.9 41.1 32.5L43.7 35C44.7 36 46.3 36 47.3 35L49.9 32.5C50.5 31.9 51.4 31.8 52 32.3L54.9 34.6C55.8 35.3 57 34.6 57 33.5V19C57 12.92 52.08 8 45 8Z" fill="#a7f3d0"/>
+          <circle cx="41.5" cy="19.5" r="1.9" fill="#0F172A"/>
+          <circle cx="48.5" cy="19.5" r="1.9" fill="#0F172A"/>
+          <path d="M43 23.2Q45 24.8 47 23.2" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <a href="#home" class="nav-item active" data-section="home">Home</a>
+      <a href="#about" class="nav-item" data-section="about">About Us</a>
+      <a href="#portfolio" class="nav-item" data-section="portfolio">Portfolio</a>
+      <a href="#gallery" class="nav-item" data-section="gallery">Gallery</a>
+      <a href="#music" class="nav-item" data-section="music">Music</a>
+      <a href="#contact" class="nav-item" data-section="contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- ================= HERO / HOME ================= -->
+  <section class="hero" id="home">
+    <div class="hero-scene">
+      <div class="medal-backdrop" id="medalBackdrop">
+        <div class="medal-dot-grid"></div>
+        <div class="medal-ambient-glow"></div>
+
+        <div class="medal-float-card mc-1" data-speed="0.85" onclick="openPicLightbox(this, 'Totoro Forest Spirit & Chibis', 'Sunlit forest clearing inspired by classic Ghibli storytelling.')">
+          <img src="torororroror.jpg" alt="Totoro Forest Spirit" />
+          <span class="mc-badge">01 · TOTORO GROVE</span>
+        </div>
+
+        <div class="medal-float-card mc-2" data-speed="1.15" onclick="openPicLightbox(this, 'Character Rigging & Motion', 'Segmented character sheets and keyframe motion engineering.')">
+          <img src="IMG_20261130_142020_290@-1999901560.jpg" alt="Character Rigging & Motion" />
+          <span class="mc-badge">Pencil Art</span>
+        </div>
+
+        <div class="medal-float-card mc-3" data-speed="0.95" onclick="openPicLightbox(this, 'Tabi Fanart', 'Art of Redondo')">
+          <img src="Untitled79_20261120174912.png" alt="Interactive Web Systems" />
+          <span class="mc-badge">03 · WEB &amp; HCI</span>
+        </div>
+
+        <div class="medal-float-card mc-4" data-speed="1.2" onclick="openPicLightbox(this, 'Landscape Art', 'Art of Asares.')">
+          <img src="v66.jpg" alt="BukSU Creative Lab" />
+          <span class="mc-badge">04 · BUKSU LAB</span>
+        </div>
+
+        <div class="medal-float-card mc-5" data-speed="1.05" onclick="openPicLightbox(this, 'Fanart of D3rlord', 'Art of Redondo')">
+          <img src="art 3.png" alt="Illustration & Storyboards" />
+          <span class="mc-badge">05 · CONCEPT ART</span>
+        </div>
+      </div>
+
+      <div class="hero-morph-frame" id="heroMorphFrame">
+        <img
+          class="hero-bg-img"
+          id="heroBg"
+          src="torororroror.jpg"
+          alt="Totoro Forest Meadow Backdrop"
+        />
+        <div class="hero-vignette"></div>
+
+        <div class="hero-welcome" id="heroWelcome">
+          <span class="hero-eyebrow">REDORES · PORTFOLIO</span>
+          <h1>WELCOME TO OUR<br/> PORTFOLIO</h1>
+          <div class="hero-cta-row" id="heroCtaRow">
+            <a href="#about" class="medal-cta-primary">Meet the Duo &amp; IDs</a>
+            <a href="#gallery" class="medal-cta-ghost">Visit Gallery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" id="heroScrollHint">
+        <span>Scroll to Morph</span>
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US ================= -->
+  <section class="section-dark topo-dark" id="about">
+    <div class="container">
+      <h2 class="section-title-dark reveal-morph">About Us</h2>
+      <p class="section-subtitle-dark reveal-morph">
+        Two Bukidnon State University creators blending Digital Animation, Illustration, HCI, and Interactive Web Engineering.
+      </p>
+
+      <div class="buksu-ids-stage reveal-morph">
+        <!-- ID CARD 1 -->
+        <div class="lanyard-unit" id="lanyard1">
+          <div class="lanyard-strap">
+            <span class="lanyard-text">BUKIDNON STATE UNIVERSITY</span>
+            <div class="lanyard-hook"></div>
+          </div>
+          <div class="id-card-wrapper" onclick="flipIdCard(this)" onmousemove="tiltIdCard(event, this)" onmouseleave="resetIdTilt(this)">
+            <div class="id-card-inner">
+              <div class="id-face id-front">
+                <div class="id-slot"></div>
+                <div class="id-header">
+                  <div class="buksu-crest">BukSU</div>
+                  <div class="buksu-header-text">
+                    <span class="rep-text">Republic of the Philippines</span>
+                    <strong>BUKIDNON STATE UNIVERSITY</strong>
+                    <span class="loc-text">Malaybalay City, Bukidnon 8700</span>
+                  </div>
+                </div>
+                <div class="id-photo-box">
+                  <img src="IMG_20261112_124219_028.png" alt="Partner 01 Photo" />
+                  <span class="id-role-chip">ARTIST · 2D ANIMATOR</span>
+                </div>
+                <div class="id-details">
+                  <h4>Sophia L. Redondo</h4>
+                  <p class="id-course">BS EMC – Major in Digital Animation</p>
+                  <div class="id-number">ID NO: 2601106608</div>
+                </div>
+                <div class="id-footer-bar">
+                  <span>Click Card to Flip ↻</span>
+                  <span>AY 2026–2027</span>
+                </div>
+              </div>
+
+              <div class="id-face id-back">
+                <div class="id-slot"></div>
+                <div class="id-back-top">
+                  <strong>OFFICIAL STUDENT CREDENTIAL</strong>
+                  <span>College of Technologies · BukSU</span>
+                </div>
+                <div class="id-back-info">
+                  <p><strong>Specialization:</strong><br/>2D/3D Character Animation, Digital Artist, Traditional Artist &amp; Editor</p>
+                  <p><strong>School:</strong><br/>Bukidnon State University</p>
+                  <p><strong>Emergency Contact:</strong><br/>Malaybalay City, Bukidnon</p>
+                </div>
+                <div class="id-barcode">
+                  <div class="bars"></div>
+                  <span>*2601106608BUKSU*</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ID CARD 2 -->
+        <div class="lanyard-unit" id="lanyard2">
+          <div class="lanyard-strap strap-gold">
+            <span class="lanyard-text">BUKIDNON STATE UNIVERSITY</span>
+            <div class="lanyard-hook"></div>
+          </div>
+          <div class="id-card-wrapper" onclick="flipIdCard(this)" onmousemove="tiltIdCard(event, this)" onmouseleave="resetIdTilt(this)">
+            <div class="id-card-inner">
+              <div class="id-face id-front">
+                <div class="id-slot"></div>
+                <div class="id-header header-gold">
+                  <div class="buksu-crest crest-gold">BukSU</div>
+                  <div class="buksu-header-text">
+                    <span class="rep-text">Republic of the Philippines</span>
+                    <strong>BUKIDNON STATE UNIVERSITY</strong>
+                    <span class="loc-text">Malaybalay City, Bukidnon 8700</span>
+                  </div>
+                </div>
+                <div class="id-photo-box">
+                  <img src="asares.jpg" alt="Partner 02 Photo" />
+                  <span class="id-role-chip chip-gold">ARTIST · ANIMATOR</span>
+                </div>
+                <div class="id-details">
+                  <h4>Jeaneth Jasmine Asares</h4>
+                  <p class="id-course">BS EMC – Major in Digital Animation</p>
+                  <div class="id-number">ID NO: 2601103173</div>
+                </div>
+                <div class="id-footer-bar">
+                  <span>Click Card to Flip ↻</span>
+                  <span>AY 2026–2027</span>
+                </div>
+              </div>
+
+              <div class="id-face id-back">
+                <div class="id-slot"></div>
+                <div class="id-back-top">
+                  <strong>OFFICIAL STUDENT CREDENTIAL</strong>
+                  <span>College of Technologies · BukSU</span>
+                </div>
+                <div class="id-back-info">
+                  <p><strong>Specialization:</strong><br/>Traditional Art &amp; Digital Art</p>
+                  <p><strong>School:</strong><br/>Bukidnon State University</p>
+                  <p><strong>Emergency Contact:</strong><br/>Malaybalay City, Bukidnon</p>
+                </div>
+                <div class="id-barcode">
+                  <div class="bars"></div>
+                  <span>*2601103173BUKSU*</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO-PERSON ABOUT US SPLIT CARDS + CENTER DUO MORPH PORTRAIT -->
+      <div class="about-duo-layout">
+        <article class="person-bio-card reveal-morph">
+          <div class="person-header">
+            <img class="person-avatar-thumb" src="IMG_20261112_124219_028.png" alt="Partner One" onclick="openPicLightbox(this, 'Sophia Redondo — Lead Animator & Illustrator', 'Specializing in frame-by-frame animation, character design sheets, and traditional-to-digital illustration at Bukidnon State University.')" />
+            <div>
+              <span class="person-badge">01 · Artist &amp; 2D Animator</span>
+              <h3>Sophia Redondo</h3>
+              <p class="person-uni">Bukidnon State University (BukSU)</p>
+            </div>
+          </div>
+          <p class="person-desc">
+            Focuses on traditional &amp; digital art and just really loves drawing whether it’s sketching on paper, drawing digitally, or bringing characters to life through 2D animation. Nothing beats the feeling of watching a rough idea finally start moving.
+          </p>
+          <div class="person-skills">
+            <span>Digital Animation</span>
+            <span>Digital Artist</span>
+            <span>Traditional Artist</span>
+            <span>2D Animator</span>
+          </div>
+        </article>
+
+        <div class="portrait-stage reveal-morph" id="portraitStage" title="Hover or click to morph between Duo Photo & Totoro Grove">
+          <div class="portrait-aura"></div>
+
+          <div class="portrait-layer portrait-photo-wrap">
+            <img
+              class="portrait-base-img"
+              src="toro.jpg"
+              alt="BukSU Duo Collaborating"
+            />
+          </div>
+
+          <div class="portrait-layer portrait-hero-mask" id="heroMaskLayer">
+            <img
+              class="portrait-base-img"
+              src="me and v1.jpg"
+              alt="Totoro Forest Spirit Alter-Ego"
+            />
+            <div class="morph-overlay-caption">
+              <span>THE REDORES DUO</span>
+              <strong>Artist × Artist</strong>
+            </div>
+          </div>
+
+          <div class="morph-ring" id="morphRing"></div>
+          <div class="portrait-hint">Hover or Click Picture to Morph</div>
+        </div>
+
+        <article class="person-bio-card reveal-morph">
+          <div class="person-header">
+            <img class="person-avatar-thumb" src="asares.jpg" alt="Partner Two" onclick="openPicLightbox(this, 'Jeaneth Jasmine Asares — Traditional & Digital Artist', 'Creating traditional sketches, digital illustrations, and expressive character studies at Bukidnon State University.')" />
+            <div>
+              <span class="person-badge badge-gold">02 · Traditional &amp; Digital Artist</span>
+              <h3>Jeaneth Jasmine Asares</h3>
+              <p class="person-uni">Bukidnon State University (BukSU)</p>
+            </div>
+          </div>
+          <p class="person-desc">
+            I genuinely just love drawing from messy sketchbook pages to clean digital illustrations. Playing around with colors, poses, and different styles is easily my favorite thing to do.
+          </p>
+          <div class="person-skills">
+            <span>Traditional Artist</span>
+            <span>Digital Artist</span>
+            <span>Watching Movies</span>
+            <span>Reading Books</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- FIXED: Duo Education Timeline (All 4 items properly inside each column) -->
+      <div class="timeline-grid">
+        <!-- Column 1: Education of Redondo -->
+        <div class="reveal-morph">
+          <h3 class="col-heading">Education of Redondo</h3>
+          <div class="timeline-list">
+            <div class="timeline-row">
+              <div class="step-badge">1</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#15803d;">BSU</div>Bukidnon State University</div>
+                  <span class="tc-date">2026 – Present</span>
+                </div>
+                <div class="tc-role">BS EMC - MAJOR IN DIGITAL ANIMATION</div>
+                <div class="tc-meta">
+                  <span>MALAYBALAY CITY MAIN CAMPUS</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="step-badge">2</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#0284c7;">SHS</div>Lantapan Stand Alone Senior High School</div>
+                  <span class="tc-date">2024 – 2025</span>
+                </div>
+                <div class="tc-role">Lantapan National High School Senior High School</div>
+                <div class="tc-meta">
+                  <span>LANTAPAN, BUKIDNON</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="step-badge">3</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#02c73a;">LNHS</div>Lantapan National High School</div>
+                  <span class="tc-date">2020 – 2024</span>
+                </div>
+                <div class="tc-role">Lantapan National High School</div>
+                <div class="tc-meta">
+                  <span>LANTAPAN, BUKIDNON</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="step-badge">4</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#0d9488;">ELS</div>Elementary School</div>
+                  <span class="tc-date">2019 – 2020</span>
+                </div>
+                <div class="tc-role">Bantuanon Elementary School</div>
+                <div class="tc-meta">
+                  <span>BANTUANON, BUKIDNON</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Education of Asares -->
+        <div class="reveal-morph">
+          <h3 class="col-heading">Education of Asares</h3>
+          <div class="timeline-list">
+            <div class="timeline-row">
+              <div class="step-badge">1</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#16a34a;">BSU</div>BUKIDNON STATE UNIVERSITY</div>
+                  <span class="tc-date">2026 – Present</span>
+                </div>
+                <div class="tc-role">BS EMC - MAJOR IN DIGITAL ANIMATION</div>
+                <div class="tc-meta">
+                  <span>MALAYBALAY CITY MAIN CAMPUS</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="step-badge">2</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#0369a1;">SHS</div>Bukidnon National High School</div>
+                  <span class="tc-date">2024 – 2025</span>
+                </div>
+                <div class="tc-role">Bukidnon National High School (Senior High)</div>
+                <div class="tc-meta">
+                  <span>MALAYBALAY CITY</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="step-badge">3</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#0284c7;">JHS</div>Bukidnon National High School</div>
+                  <span class="tc-date">2020 – 2024</span>
+                </div>
+                <div class="tc-role">Bukidnon National High School (Junior High)</div>
+                <div class="tc-meta">
+                  <span>MALAYBALAY CITY</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="step-badge">4</div>
+              <div class="timeline-card">
+                <div class="tc-top">
+                  <div class="tc-org"><div class="tc-logo" style="background:#b45309;">ELS</div>Sumpong Elementary School</div>
+                  <span class="tc-date">2019 – 2020</span>
+                </div>
+                <div class="tc-role">Sumpong Elementary School</div>
+                <div class="tc-meta">
+                  <span>MALAYBALAY CITY</span>
+                  <span class="tc-tag">STUDENT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIXED: 3 Interactive 3D Picture Folders (Centered & Compact Width) -->
+      <div class="folders-grid reveal-morph">
+        <div class="folder-wrap" onclick="jumpToPortfolioTab('projects')">
+          <div class="folder-tab"></div>
+          <div class="folder-back"></div>
+          <div class="folder-cards">
+            <div class="mini-doc">
+              <img src="torororroror.jpg" alt="Project 1" />
+              <span>Totoro Reel 2026</span>
+            </div>
+            <div class="mini-doc">
+              <img src="IMG_20261112_124219_028.png" />
+              <span>BukSU Portal UI</span>
+            </div>
+            <div class="mini-doc">
+              <img src="IMG_20261130_141925_366@-761857695.jpg" alt="Project 3" />
+              <span>Motion Rig Kit</span>
+            </div>
+          </div>
+          <div class="folder-front">
+            <div>
+              <div class="folder-count">6</div>
+              <div class="folder-label">Duo Projects</div>
+            </div>
+            <div class="folder-dots">•••</div>
+          </div>
+        </div>
+
+        <div class="folder-wrap" onclick="jumpToPortfolioTab('asares')">
+          <div class="folder-tab"></div>
+          <div class="folder-back"></div>
+          <div class="folder-cards">
+            <div class="mini-doc">
+              <img src="IMG_20261130_141904_946@-1883547030.jpg" alt="Asares Art 1" />
+              <span>Character Study</span>
+            </div>
+            <div class="mini-doc">
+              <img src="IMG_20261130_142128_098@1450728663.jpg" alt="Asares Art 2" />
+              <span>Traditional Sketch</span>
+            </div>
+            <div class="mini-doc">
+              <img src="Screenshot 2026-12-06 225719.png" alt="Asares Art 3" />
+              <span>Color Palette</span>
+            </div>
+          </div>
+          <div class="folder-front">
+            <div>
+              <div class="folder-count">4</div>
+              <div class="folder-label">Asares's Arts</div>
+            </div>
+            <div class="folder-dots">•••</div>
+          </div>
+        </div>
+
+        <div class="folder-wrap" onclick="jumpToPortfolioTab('redondo')">
+          <div class="folder-tab"></div>
+          <div class="folder-back"></div>
+          <div class="folder-cards">
+            <div class="mini-doc">
+              <img src="v66.jpg" alt="Redondo Art 1" />
+              <span>2D Walk Cycle</span>
+            </div>
+            <div class="mini-doc">
+              <img src="torororroror.jpg" alt="Redondo Art 2" />
+              <span>Starlight Concept</span>
+            </div>
+            <div class="mini-doc">
+              <img src="v44.jpg" alt="Redondo Art 3" />
+              <span>Sunset Sketch</span>
+            </div>
+          </div>
+          <div class="folder-front">
+            <div>
+              <div class="folder-count">4</div>
+              <div class="folder-label">Redondo's Arts</div>
+            </div>
+            <div class="folder-dots">•••</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GIANT PORTFOLIO SCROLL-WIPE MORPH BRIDGE ================= -->
+  <div class="morph-bridge" id="morphBridge">
+    <div class="morph-light-wipe" id="morphLightWipe"></div>
+    <div class="morph-word" id="morphWord">PORTFOLIO</div>
+  </div>
+
+  <!-- ================= PORTFOLIO (TOTORO MEADOW LIGHT TOPO) ================= -->
+  <section class="section-light topo-light" id="portfolio">
+    <div class="container">
+      <div class="portfolio-tabs-wrap">
+        <div class="portfolio-tabs" id="portfolioTabs">
+          <div class="tab-pill" id="tabPill"></div>
+          <button class="tab-btn active" data-tab="projects">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Projects
+          </button>
+          <button class="tab-btn" data-tab="asares">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Asares's Arts
+          </button>
+          <button class="tab-btn" data-tab="redondo">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            Redondo's Arts
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-shell">
+        <button class="carousel-arrow prev" onclick="scrollCarousel(-380)" aria-label="Previous">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="cards-viewport" id="cardsViewport">
+          <div class="cards-track" id="cardsTrack"></div>
+        </div>
+
+        <button class="carousel-arrow next" onclick="scrollCarousel(380)" aria-label="Next">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="gallery-stage reveal-morph" id="galleryStage">
+        <div class="collage-photo cp-1" onclick="openPicLightbox(this, 'Line Art', '.')">
+          <img src="art 3.png" alt="Partner 01" />
+          <span class="collage-tag">Partner 01</span>
+        </div>
+        <div class="collage-photo cp-2" onclick="openPicLightbox(this, 'art', '')">
+          <img src="torororroror.jpg" alt="Totoro Forest Clearing" />
+          <span class="collage-tag">Totoro Grove</span>
+        </div>
+        <div class="collage-photo cp-3" onclick="openPicLightbox(this, 'art', '')">
+          <img src="v44.jpg" alt="Duo Collaboration" />
+          <span class="collage-tag">The Duo</span>
+        </div>
+        <div class="collage-photo cp-4" onclick="openPicLightbox(this, 'art', '.')">
+          <img src="Untitled55.png" alt="Partner 02" />
+          <span class="collage-tag">Partner 02</span>
+        </div>
+        <div class="collage-photo cp-5" onclick="openPicLightbox(this, 'art', '')">
+          <img src="IMG_20261130_142128_098@1450728663.jpg" alt="Visual Showcase" />
+          <span class="collage-tag">Creative Lab</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ================= CONTACT & COMMENTS ================= -->
+  <section class="contact-section topo-light" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="light-card reveal-morph">
+            <h3>
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2.2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Message Our Duo
+            </h3>
+            <p class="sub">Have an animation, illustration, or web project idea? Send us a message!</p>
+            <form id="contactForm">
+              <div class="field-group">
+                <input class="input-box" type="text" required placeholder="Your Name" />
+              </div>
+              <div class="field-group">
+                <input class="input-box" type="email" required placeholder="Your Email" />
+              </div>
+              <div class="field-group">
+                <textarea class="textarea-box" required placeholder="Your message for our BukSU duo..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary btn-full">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <div class="light-card reveal-morph">
+            <h3>Find Us</h3>
+            <a class="social-row" href="#contact" onclick="showToast('Bukidnon State University · Malaybalay City')">
+              <div class="social-left"><div class="social-icon">BSU</div><div><strong style="font-size:0.9rem;">Bukidnon State University</strong><div style="font-size:0.75rem;color:#64748b;">EMC – Digital Animation Tech</div></div></div>
+              <span>↗</span>
+            </a>
+            <a class="social-row" href="#contact" onclick="showToast('Opening Duo Art & Animation Portfolio...')">
+              <div class="social-left"><div class="social-icon">IG</div><div><strong style="font-size:0.9rem;">Instagram</strong><div style="font-size:0.75rem;color:#64748b;">@buksuduo.studio</div></div></div>
+              <span>↗</span>
+            </a>
+            <a class="social-row" href="#contact" onclick="showToast('Opening GitHub Projects...')">
+              <div class="social-left"><div class="social-icon">GH</div><div><strong style="font-size:0.9rem;">GitHub</strong><div style="font-size:0.75rem;color:#64748b;">@buksu-duo-dev</div></div></div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="light-card reveal-morph">
+            <h3>
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Leave a Comment
+            </h3>
+            <form id="commentForm">
+              <div class="field-group">
+                <label>Name</label>
+                <input id="commentName" class="input-box" type="text" required placeholder="Enter your name" />
+              </div>
+              <div class="field-group">
+                <label>Comment</label>
+                <textarea id="commentText" class="textarea-box" required placeholder="Write a note for our duo..."></textarea>
+              </div>
+              <div class="field-group">
+                <label>Profile Photo <span style="font-weight:400;color:#94a3b8;">(optional)</span></label>
+                <label class="upload-zone" for="commentPhoto">
+                  <span id="uploadLabel">Choose Profile Photo (Max File Size: 5MB)</span>
+                  <input id="commentPhoto" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+              <button type="submit" class="btn-primary btn-full">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Post Comment
+              </button>
+            </form>
+          </div>
+
+          <div class="light-card reveal-morph">
+            <h3>
+              <svg width="20" height="20" fill="none" stroke="var(--primary)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Comments <span id="commentCount" style="color:var(--primary);">(3)</span>
+            </h3>
+            <div class="comments-list" id="commentsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>© 2026 Bukidnon State University Duo Portfolio · Totoro Forest Edition.</footer>
+  </section>
+
+  <!-- ================= FLIP MORPHING PICTURE LIGHTBOX MODAL ================= -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="morph-modal" id="morphModal">
+      <div class="modal-head-art" id="modalArt">
+        <button class="modal-close" onclick="closeMorphModal()">✕</button>
+      </div>
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div class="tech-pills" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
